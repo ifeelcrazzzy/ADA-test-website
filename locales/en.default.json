@@ -1,0 +1,43 @@
+{
+  "general": {
+    "search": {
+      "search": "Search"
+    },
+    "password_page": {
+      "login_form_heading": "Enter store using password",
+      "login_password_button": "Enter using password",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_error": "Wrong password!",
+      "login_form_submit": "Enter"
+    },
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you're looking for doesn't exist or has moved."
+    }
+  },
+  "products": {
+    "product": {
+      "sold_out": "Sold Out",
+      "add_to_cart": "Add to Bag",
+      "on_sale": "Sale"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Bag",
+      "empty": "Your bag is empty.",
+      "continue_shopping": "Continue Shopping",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout"
+    }
+  },
+  "newsletter": {
+    "label": "Email address",
+    "success": "Thank you for subscribing"
+  },
+  "search": {
+    "results_for": "Results for \"{{ terms }}\"",
+    "no_results": "No results found."
+  }
+}

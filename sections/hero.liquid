@@ -1,0 +1,21 @@
+<section class="w-full aspect-[16/9.6] md:aspect-[16/8.6] overflow-hidden bg-[var(--black)]">
+  {%- if section.settings.image -%}
+    <img src="{{ section.settings.image | image_url: width: 2400 }}" alt="{{ section.settings.image.alt | default: shop.name }}" class="w-full h-full object-cover" loading="eager">
+  {%- else -%}
+    <img src="{{ 'hero-main.jpg' | asset_url }}" alt="{{ shop.name }} editorial campaign portrait" class="w-full h-full object-cover" loading="eager">
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero image",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image",
+      "info": "Defaults to the theme's editorial campaign image if left blank."
+    }
+  ]
+}
+{% endschema %}

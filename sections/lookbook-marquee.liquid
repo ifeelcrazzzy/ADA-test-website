@@ -1,0 +1,37 @@
+<section id="lookbook" class="w-full bg-[var(--black)] border-b border-[var(--line)] filmstrip">
+  <div class="filmstrip-track" style="animation-duration:{{ section.settings.speed }}s;">
+    {%- assign images = "lookbook-01.jpg,lookbook-02.jpg,lookbook-03.jpg,lookbook-04.jpg,lookbook-05.jpg,lookbook-06.jpg,lookbook-07.jpg,lookbook-08-tall.jpg,lookbook-09.jpg,lookbook-10.jpg,lookbook-11.jpg,lookbook-12.jpg" | split: "," -%}
+    {%- for image in images -%}
+      <div class="filmstrip-item{% if image contains 'tall' %} filmstrip-item--tall{% endif %}">
+        <img src="{{ image | asset_url }}" alt="{{ shop.name }} lookbook" class="w-full h-full object-cover"{% if image == 'lookbook-09.jpg' %} style="object-position:72% 38%;"{% elsif image == 'lookbook-10.jpg' %} style="object-position:82% 42%;"{% endif %} loading="lazy">
+      </div>
+    {%- endfor -%}
+    {%- for image in images -%}
+      <div class="filmstrip-item{% if image contains 'tall' %} filmstrip-item--tall{% endif %}" aria-hidden="true">
+        <img src="{{ image | asset_url }}" alt="" class="w-full h-full object-cover"{% if image == 'lookbook-09.jpg' %} style="object-position:72% 38%;"{% elsif image == 'lookbook-10.jpg' %} style="object-position:82% 42%;"{% endif %} loading="lazy">
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lookbook marquee",
+  "settings": [
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Scroll speed (seconds per loop)",
+      "min": 40,
+      "max": 160,
+      "step": 1,
+      "default": 97
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lookbook marquee"
+    }
+  ]
+}
+{% endschema %}

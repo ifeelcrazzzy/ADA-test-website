@@ -1,0 +1,42 @@
+<section id="collection" class="pad-x pt-20 md:pt-24 pb-24 md:pb-32 bg-[#F8F6F0]">
+  <div class="wrap grid grid-cols-1 sm:grid-cols-2 gap-10 md:gap-16 max-w-5xl mx-auto">
+    {%- if section.settings.collection != blank -%}
+      {%- assign products_source = section.settings.collection.products -%}
+    {%- else -%}
+      {%- assign products_source = collections.all.products -%}
+    {%- endif -%}
+    {%- for product in products_source limit: section.settings.products_to_show -%}
+      {%- assign delay_ms = forloop.index0 | times: 80 -%}
+      {%- assign delay_str = delay_ms | append: 'ms' -%}
+      {%- render 'product-card', product: product, delay: delay_str -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Defaults to all products in your store if left blank."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 2
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured products"
+    }
+  ]
+}
+{% endschema %}

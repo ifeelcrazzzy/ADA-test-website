@@ -1,0 +1,36 @@
+{% layout none %}
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>{{ shop.name }} — Gift Card</title>
+{{ content_for_header }}
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+<style>
+  body{ background:#F8F6F0; color:#000; padding:2.5rem 1.5rem; }
+  .giftcard-wrap{ max-width:440px; margin:0 auto; text-align:center; }
+  .giftcard-box{ background:#fff; border:1px solid rgba(0,0,0,0.12); padding:2.5rem 2rem; }
+  .giftcard-code{ font-family:'Fraunces', serif; font-size:22px; letter-spacing:0.08em; margin:1.5rem 0; }
+  .giftcard-value{ font-size:32px; font-family:'Fraunces', serif; margin-bottom:0.5rem; }
+  .giftcard-qr{ margin:1.5rem auto 0; }
+  .giftcard-expired{ color:#660000; font-size:13px; margin-top:1rem; }
+</style>
+</head>
+<body>
+  <div class="giftcard-wrap">
+    <img src="{{ 'ada-wordmark.png' | asset_url }}" alt="{{ shop.name }}" style="height:28px; width:auto; margin:0 auto 2rem; display:block;">
+    <div class="giftcard-box">
+      <p class="giftcard-value">{{ gift_card.initial_value | money }}</p>
+      <p style="font-size:12px; text-transform:uppercase; letter-spacing:0.1em; opacity:0.6;">Gift Card</p>
+      <p class="giftcard-code">{{ gift_card.code | format_code }}</p>
+      <div class="giftcard-qr">{{ gift_card | qr_code: size: 180 }}</div>
+      {%- if gift_card.enabled == false or gift_card.expired -%}
+        <p class="giftcard-expired">This gift card is no longer active.</p>
+      {%- endif -%}
+    </div>
+    <p style="font-size:11px; opacity:0.5; margin-top:1.5rem;">Redeem online at checkout, or in-store.</p>
+  </div>
+</body>
+</html>

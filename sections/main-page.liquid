@@ -1,0 +1,15 @@
+<section class="pad-x pt-14 md:pt-20 pb-24 md:pb-32 bg-[#F8F6F0]">
+  <div class="wrap max-w-2xl mx-auto">
+    <h1 class="text-3xl md:text-4xl text-black mb-10 text-center">{{ page.title }}</h1>
+    <div class="policy-body">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

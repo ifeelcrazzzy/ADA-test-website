@@ -1,0 +1,63 @@
+<header class="sticky top-0 z-50 bg-[var(--oxblood)] border-b border-[var(--line)]">
+  <div class="wrap pad-x grid grid-cols-[1fr_auto_1fr] items-center" style="height:var(--header-height);">
+    <div class="flex items-center">
+      <ul class="hidden md:flex items-center gap-6 text-[13px] tracking-[0.02em] uppercase">
+        <li>
+          <a href="{% if section.settings.shop_collection != blank %}{{ section.settings.shop_collection.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}" class="nav-link">Shop</a>
+        </li>
+        <li><a href="{{ routes.root_url }}#capsule" class="nav-link">About Us</a></li>
+      </ul>
+      <button id="menuBtn" aria-label="Open menu" aria-expanded="false" class="md:hidden w-8 h-8 flex flex-col justify-center items-center gap-1.5 icon-btn">
+        <span class="block w-5 h-px bg-current"></span>
+        <span class="block w-5 h-px bg-current"></span>
+      </button>
+    </div>
+
+    <a href="{{ routes.root_url }}" aria-label="{{ shop.name }} — home" class="flex items-center justify-self-center">
+      <img src="{{ 'ada-wordmark.png' | asset_url }}" alt="{{ shop.name }}" class="invert-on-dark h-8 md:h-9 w-auto">
+    </a>
+
+    <div class="flex items-center gap-4 md:gap-6 justify-self-end">
+      <div class="hidden md:flex items-center gap-6 text-[13px] tracking-[0.02em] uppercase">
+        <a href="{{ routes.root_url }}#lookbook" class="nav-link">Lookbook</a>
+        <span class="text-white/50">{{ cart.currency.iso_code }}</span>
+        <button aria-label="Search" class="icon-btn js-search-open">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <button id="cartOpenBtn" aria-label="Cart" class="icon-btn p-1 -m-1">
+        <svg width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden bg-[var(--oxblood)] border-t border-[var(--line)] px-6 pb-8 pt-4">
+    <ul class="flex flex-col gap-5 text-[13px] tracking-[0.02em] uppercase">
+      <li>
+        <a href="{% if section.settings.shop_collection != blank %}{{ section.settings.shop_collection.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}" class="nav-link">Shop</a>
+      </li>
+      <li><a href="{{ routes.root_url }}#capsule" class="nav-link">About Us</a></li>
+      <li><a href="{{ routes.root_url }}#lookbook" class="nav-link">Lookbook</a></li>
+    </ul>
+    <div class="flex items-center gap-6 mt-7 pt-6 border-t border-[var(--line)]">
+      <button aria-label="Search" class="icon-btn js-search-open flex items-center gap-2 text-[13px] tracking-[0.02em] uppercase">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search
+      </button>
+      <span class="text-white/50 text-[13px] tracking-[0.02em] uppercase ml-auto">{{ cart.currency.iso_code }}</span>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "shop_collection",
+      "label": "\"Shop\" link destination",
+      "info": "Collection the Shop nav link points to. Defaults to All Products if left blank."
+    }
+  ]
+}
+{% endschema %}

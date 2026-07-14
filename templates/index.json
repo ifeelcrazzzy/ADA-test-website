@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "capsule": {
+      "type": "rich-text-intro",
+      "settings": {
+        "eyebrow": "Timeless · Rebellious · Refined",
+        "heading": "\"Élégance Provocante\"",
+        "body": "<p>Auprès des Anges is an independent label exploring the tension between timeless elegance and quiet rebellion. Rooted in craftsmanship and designed in limited quantities, each piece is created for those who appreciate the finer things.</p>",
+        "button_label": "Shop the Collection"
+      }
+    },
+    "featured": {
+      "type": "featured-products",
+      "settings": {
+        "products_to_show": 2
+      }
+    },
+    "lookbook": {
+      "type": "lookbook-marquee",
+      "settings": {
+        "speed": 97
+      }
+    }
+  },
+  "order": ["hero", "capsule", "featured", "lookbook"]
+}

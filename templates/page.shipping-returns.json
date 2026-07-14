@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "shipping-returns-content",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

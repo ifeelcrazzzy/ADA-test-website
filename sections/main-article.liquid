@@ -1,0 +1,27 @@
+<section class="pad-x pt-14 md:pt-20 pb-24 md:pb-32 bg-[#F8F6F0]">
+  <div class="wrap max-w-2xl mx-auto">
+    <p class="policy-eyebrow mb-3 text-center">{{ article.published_at | date: '%B %d, %Y' }}</p>
+    <h1 class="text-3xl md:text-4xl text-black mb-10 text-center">{{ article.title }}</h1>
+    {%- if article.image -%}
+      <div class="img-treat aspect-[16/9] mb-10">
+        <img src="{{ article.image | image_url: width: 1600 }}" alt="{{ article.title }}" class="w-full h-full object-cover">
+      </div>
+    {%- endif -%}
+    <div class="policy-body">
+      {{ article.content }}
+    </div>
+
+    {%- if blog.comments_enabled? -%}
+      <div class="mt-16 pt-10 border-t border-black/10">
+        {{ article.comments_count }} comments
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": []
+}
+{% endschema %}

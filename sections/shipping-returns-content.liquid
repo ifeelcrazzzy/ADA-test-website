@@ -1,0 +1,59 @@
+<section class="pad-x pt-14 md:pt-20 pb-24 md:pb-32 bg-[#F8F6F0]">
+  <div class="wrap max-w-2xl mx-auto">
+    <h1 class="text-3xl md:text-4xl text-black mb-10 text-center">{{ page.title | default: "Shipping & Returns" }}</h1>
+
+    {%- if page.content != blank -%}
+      <div class="policy-body">
+        {{ page.content }}
+      </div>
+    {%- else -%}
+      <div class="policy-body">
+
+        <h2 class="policy-heading" style="margin-top:0;">Shipping</h2>
+        <p>Every {{ shop.name }} order is carefully prepared and shipped from Miami, Florida.</p>
+        <p>Orders are typically processed within <strong>2–4 business days</strong>. Once your order has shipped, you will receive a shipping confirmation email with tracking information.</p>
+
+        <h3 class="policy-subheading">Estimated Delivery Times</h3>
+        <ul>
+          <li><strong>United States:</strong> 2–7 business days</li>
+          <li><strong>International:</strong> 7–21 business days (depending on destination and customs processing)</li>
+        </ul>
+        <p>Please note that delivery estimates do not include processing time.</p>
+        <p>{{ shop.name }} is not responsible for shipping delays caused by carriers, customs clearance, weather conditions, or other circumstances beyond our control.</p>
+        <p>International customers are responsible for any applicable duties, taxes, and import fees required by their country.</p>
+
+        <h2 class="policy-heading">Limited Releases</h2>
+        <p>Every {{ shop.name }} piece is produced in limited quantities. Many styles will not be restocked once sold out.</p>
+        <p>We encourage customers to carefully review product descriptions, sizing information, and order details before completing their purchase.</p>
+
+        <h2 class="policy-heading">Returns</h2>
+        <p>Due to the limited production of each {{ shop.name }} release, <strong>all sales are final</strong>.</p>
+        <p>We do not accept returns, refunds, or exchanges for reasons including incorrect sizing, change of mind, or personal preference.</p>
+        <p>If you believe your item has a manufacturing defect or you received an incorrect product, please contact us within <strong>48 hours</strong> of delivery by emailing <a href="mailto:support@aupresdesanges.com">support@aupresdesanges.com</a> with your order number and clear photographs of the issue.</p>
+        <p>If the item is determined to have a verified manufacturing defect, {{ shop.name }} will, at its sole discretion, repair, replace, or refund the item if a replacement is unavailable.</p>
+        <p>Items damaged through normal wear, misuse, accidents, improper care, or unauthorized alterations are not considered manufacturing defects and are not eligible for replacement or refund.</p>
+
+        <h2 class="policy-heading">Order Changes &amp; Cancellations</h2>
+        <p>Once an order has been placed, we begin preparing it for shipment as quickly as possible. Because of this, we cannot guarantee changes or cancellations after an order has been submitted.</p>
+        <p>If you need assistance, please contact us immediately, and we will do our best to accommodate your request before your order is processed.</p>
+
+        <h2 class="policy-heading">Lost or Delayed Packages</h2>
+        <p>Once an order has been handed over to the shipping carrier, delivery is the responsibility of the carrier.</p>
+        <p>If your package is lost or significantly delayed, please contact the shipping carrier first. If additional assistance is needed, our team will gladly help you file a claim or investigate the shipment.</p>
+
+        <h2 class="policy-heading">Contact</h2>
+        <p>For any questions regarding your order or shipping, please contact us at:</p>
+        <p><a href="mailto:support@aupresdesanges.com">support@aupresdesanges.com</a></p>
+        <p>We aim to respond to all inquiries within <strong>1–2 business days</strong>.</p>
+
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shipping & Returns content",
+  "settings": []
+}
+{% endschema %}

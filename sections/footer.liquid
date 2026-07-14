@@ -1,0 +1,54 @@
+<footer class="bg-[var(--black)] pad-x pt-20 md:pt-24 pb-8">
+  <div class="wrap flex justify-center mb-16">
+    <img src="{{ 'ada-monogram.png' | asset_url }}" alt="{{ shop.name }}" class="invert-on-dark h-14 md:h-16 w-auto">
+  </div>
+  <div class="wrap grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-12 mb-16">
+    <div>
+      <ul class="space-y-2 text-[12px] uppercase tracking-[0.05em]">
+        {%- if section.settings.policy_page != blank -%}
+          <li><a href="{{ section.settings.policy_page.url }}" class="nav-link">Shipping / Returns</a></li>
+        {%- endif -%}
+        {%- if section.settings.instagram_url != blank -%}
+          <li><a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener" class="nav-link">Instagram</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+    <div id="contact" class="sm:justify-self-end w-full sm:max-w-xs">
+      <p class="text-[11px] uppercase tracking-[0.1em] opacity-70 mb-3">Subscribe to Our Newsletter</p>
+      {%- form 'customer', class: 'flex items-stretch border-b border-white/30' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label for="NewsletterEmail" class="sr-only">Your email</label>
+        <input id="NewsletterEmail" type="email" name="contact[email]" required placeholder="Email address" class="field-line flex-1 border-0" value="{% if customer %}{{ customer.email }}{% endif %}">
+        <button type="submit" aria-label="Subscribe" class="icon-btn px-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      {%- endform -%}
+      {%- if form.posted_successfully? -%}
+        <p style="font-size:11px; opacity:0.7; margin-top:0.75rem;">Thank you for subscribing.</p>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="wrap border-t border-white/15 pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-2 text-[11px] uppercase tracking-[0.05em] opacity-70">
+    <p>&copy; {{ 'now' | date: '%Y' }} - {{ shop.name }}</p>
+    <p>All Rights Reserved</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "page",
+      "id": "policy_page",
+      "label": "Shipping / Returns page"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL",
+      "default": "https://www.instagram.com/aupresdesanges"
+    }
+  ]
+}
+{% endschema %}

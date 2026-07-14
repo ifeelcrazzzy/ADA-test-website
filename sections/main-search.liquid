@@ -1,0 +1,48 @@
+<section class="pad-x pt-20 md:pt-24 pb-24 md:pb-32 bg-[#F8F6F0]">
+  <div class="wrap max-w-5xl mx-auto">
+    <div class="text-center mb-12 md:mb-16">
+      <p class="policy-eyebrow mb-3">Search</p>
+      <h1 class="generic-heading">
+        {%- if search.performed -%}
+          Results for "{{ search.terms }}"
+        {%- else -%}
+          Search
+        {%- endif -%}
+      </h1>
+    </div>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="max-w-md mx-auto mb-16 flex items-stretch border-b border-black/30">
+      <input type="hidden" name="type" value="product">
+      <label for="SearchTerms" class="sr-only">Search</label>
+      <input id="SearchTerms" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products" class="field-line flex-1 border-0" style="color:var(--black); border-bottom-color:transparent;">
+      <button type="submit" aria-label="Search" class="icon-btn px-2" style="color:var(--black);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- if search.results.size > 0 -%}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {%- render 'product-card', product: item -%}
+            {%- else -%}
+              <a href="{{ item.url }}" class="reveal block">
+                <p class="product-card-title">{{ item.title }}</p>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <p class="text-center text-[13px] text-black/60">No results found.</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": []
+}
+{% endschema %}

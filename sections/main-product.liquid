@@ -1,0 +1,73 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+<section class="pad-x pt-10 md:pt-14 pb-24 md:pb-32 bg-[#F8F6F0]">
+  <div class="wrap max-w-6xl mx-auto">
+
+    <div class="reveal flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5 mb-8 md:mb-10">
+      <div>
+        <h1 class="text-xl md:text-2xl uppercase tracking-[0.04em] text-black mb-2">{{ product.title }}</h1>
+        {%- if product.metafields.custom.subtitle != blank -%}
+          <p class="text-[11px] uppercase tracking-[0.14em] text-black/45">{{ product.metafields.custom.subtitle }}</p>
+        {%- endif -%}
+      </div>
+      <div class="flex items-center gap-5 shrink-0">
+        <p class="text-[13px] tracking-[0.04em] text-black">{{ current_variant.price | money }}</p>
+        {%- if current_variant.available -%}
+          <button type="button" id="addToBagBtn" class="btn-primary-compact" data-variant-id="{{ current_variant.id }}">Add to Bag</button>
+        {%- else -%}
+          <button type="button" class="btn-primary-compact" disabled>Sold Out</button>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-x-12 lg:gap-x-16 gap-y-8 items-start">
+
+      <div class="reveal" style="transition-delay:60ms;">
+        <div class="img-treat aspect-square relative">
+          {%- if product.featured_image -%}
+            <img id="mainImg" src="{{ product.featured_image | image_url: width: 1600 }}" alt="{{ product.featured_image.alt | default: product.title }}" class="w-full h-full object-cover">
+          {%- else -%}
+            <img id="mainImg" src="{{ 'hero-main.jpg' | asset_url }}" alt="{{ product.title }}" class="w-full h-full object-cover">
+          {%- endif -%}
+          <button type="button" id="viewToggle" class="pdp-view-toggle absolute bottom-4 right-4 flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-black px-3 py-2">
+            <span id="viewLabel">{{ product.featured_image.alt | default: "Front View" }}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>
+          </button>
+        </div>
+
+        {%- if product.images.size > 1 -%}
+          <div class="mt-4 flex gap-3 overflow-x-auto" id="thumbRow">
+            {%- for image in product.images -%}
+              <button type="button" class="pdp-thumb{% if forloop.first %} active{% endif %}" data-src="{{ image | image_url: width: 1600 }}" data-alt="{{ image.alt | default: product.title }}" data-label="{{ image.alt | default: 'View ' | append: forloop.index }}">
+                <img src="{{ image | image_url: width: 200 }}" alt="{{ image.alt | default: product.title }} thumbnail" class="w-full h-full object-cover">
+              </button>
+            {%- endfor -%}
+          </div>
+          <p class="mt-3 text-[10px] uppercase tracking-[0.14em] text-black/45">{{ product.images.size }} Views Available</p>
+        {%- endif -%}
+      </div>
+
+      <div class="reveal md:sticky md:top-[calc(var(--header-height)+2.5rem)]" style="transition-delay:100ms;">
+        {%- if product.description != blank -%}
+          <button type="button" class="pdp-side-btn is-open" data-target="pane-details">Details</button>
+          <div id="pane-details" class="pdp-side-pane">
+            {{ product.description }}
+          </div>
+        {%- endif -%}
+        {%- if product.metafields.custom.fit_care != blank -%}
+          <button type="button" class="pdp-side-btn{% if product.description == blank %} is-open{% endif %}" data-target="pane-care">Fit &amp; Care</button>
+          <div id="pane-care" class="pdp-side-pane"{% if product.description != blank %} hidden{% endif %}>
+            {{ product.metafields.custom.fit_care }}
+          </div>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": []
+}
+{% endschema %}
